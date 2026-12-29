@@ -1,5 +1,5 @@
 // Keeps the game working offline. Uses the newest copy when there is internet.
-var C = 'dino-school-4', F = ['./', 'icon.png'];
+var C = 'dino-school-5', F = ['./', 'icon.png'];
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.addAll(F).then(function () { return c.add('voice.js').catch(function () {}); }); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return n !== C && n.indexOf('dino-school') === 0 ? caches.delete(n) : 0; })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
